@@ -7,7 +7,7 @@
   <style>
     body {
       font-family: Arial, Helvetica, sans-serif;
-      max-width: 900px;
+      max-width: 950px;
       margin: 40px auto;
       padding: 0 20px;
       line-height: 1.75;
@@ -15,6 +15,7 @@
     }
     h1 { font-size: 28px; margin-bottom: 10px; }
     h2 { font-size: 20px; margin-top: 32px; }
+    h3 { font-size: 17px; margin-top: 24px; }
     .meta { color: #444; margin: 4px 0; }
     .notice {
       border-left: 5px solid #0366d6;
@@ -42,6 +43,7 @@
     }
     a.button:hover { background: #0250a8; }
     .small { font-size: 14px; color: #555; }
+    code { background: #f3f3f3; padding: 2px 6px; border-radius: 4px; }
   </style>
 </head>
 <body>
@@ -54,6 +56,7 @@
   <p class="meta"><strong>Field:</strong> Artificial Intelligence and Robotics</p>
   <p class="meta"><strong>Institution:</strong> Islamic Azad University, Tabriz</p>
   <p class="meta"><strong>Date:</strong> Autumn 1401 (2022)</p>
+  <p class="meta"><strong>GitHub:</strong> <a href="https://github.com/parsakhattat">github.com/parsakhattat</a></p>
 </div>
 
 <div class="notice">
@@ -67,22 +70,107 @@
 
 <p>
 Emergency events require early detection, rapid response, and accurate recovery. In the era of big data,
-social media users can be viewed as social sensors for real-time monitoring of emergency events. This report
-proposes an integrated approach for the early detection of four types of emergency events: natural disasters,
-human-caused incidents, public health events, and social security events.
+social media users can be viewed as social sensors for real-time monitoring of emergency events. People
+tend to publish posts on social media to express their concerns and observations, producing large volumes
+of crowdsourced information. With the help of natural language processing (NLP) and semantic web
+technologies, social media data can be interpreted and used for emergency management.
 </p>
 
 <p>
-First, a <strong>BERT-Att-BiLSTM</strong> model is used to identify emergency-related posts from large volumes of
-irrelevant social media data. Then, <strong>3W features</strong> — <strong>what, where, and when</strong> — are extracted
-from each emergency event. Based on these features, a dynamic event-clustering algorithm is developed using
-textual similarity and is combined with a supervised logistic regression model to classify clustered posts into
-different events.
+This report proposes an integrated approach for the early detection of four types of emergency events:
+natural disasters, human-caused incidents, public health events, and social security events. The proposed
+framework, called <strong>EDEE</strong>, consists of three main phases: text classification, 3W entity
+extraction, and event clustering.
 </p>
 
+<h3>1. Text Classification</h3>
+
 <p>
-The report also discusses natural language processing (NLP) as an important subfield of computer science and
-artificial intelligence that focuses on interaction between computers and human natural language.
+In the first phase, microblog posts are collected from the Sina platform using initial seed words, and then
+preprocessed. The system considers 30 types of emergency events, including 9 types of natural disasters,
+13 types of human-caused incidents, 6 types of public health events, and 2 types of social security events.
+Initial seed words and their weights are selected based on word-frequency statistics. A
+<strong>BERT-Att-BiLSTM</strong> model is then used to identify emergency-related posts from large volumes of
+irrelevant social media data. BERT provides contextual semantic representations using a bidirectional
+Transformer architecture, and the Att-BiLSTM model performs further semantic analysis. Finally, a softmax
+layer outputs a binary label indicating whether a post is related to an emergency event.
+</p>
+
+<h3>2. 3W Entity Extraction</h3>
+
+<p>
+In the second phase, the system extracts the <strong>3W features</strong> of an emergency event:
+<strong>what, where, and when</strong>. The event type is detected using a weighted scoring method based on
+the initial seed words, with a threshold of 0.3. Location information is obtained either from geographic
+tags in the post or by analyzing the post content using the FoolNLTK package and expanding the extracted
+location through the Gaode API into structured administrative levels. Time information is extracted using
+regular-expression matching. Absolute times are extracted directly, while relative times such as “yesterday”
+or “last week” are converted into absolute times based on the post’s publication time.
+</p>
+
+<h3>3. Event Clustering</h3>
+
+<p>
+In the third phase, posts are clustered into different events. If all three 3W entities are extracted, a
+similarity-based dynamic event-clustering algorithm is used. The similarity between two posts is defined
+based on event type, location, and time. If the location entity is missing, the post is removed. If the time
+entity is missing, the post is passed to a supervised logistic regression model to determine whether it
+describes a specific event. The combination of unsupervised similarity-based clustering and supervised
+logistic regression improves the accuracy of event clustering.
+</p>
+
+<h3>Experimental Results</h3>
+
+<p>
+The experiments were conducted on Weibo data. A total of 890,938 posts were collected using the initial
+seed words, including 70,927 emergency-related posts and 820,011 irrelevant posts. The emergency-related
+posts were annotated with their corresponding labels. The results show that BERT greatly improves the
+classification performance for almost all event types, and combining BERT with Att-BiLSTM improves the
+performance further. The event-type detection accuracy is 90.58%, which is better than the compared
+model-based methods. For location and time extraction, the accuracy of the FoolNLTK package is 94.7%,
+and the accuracy of the regular-expression-based time extraction is 96.9%. For event clustering, 20,000
+posts identified within a specific week were used for evaluation. Among them, 18,714 posts had all three
+entities, and 1,286 posts had a missing time entity. The accuracy of the similarity-based clustering
+algorithm is 94.15%. The logistic regression model achieved 84.91% test accuracy on the posts with missing
+time information. The overall accuracy of the event-clustering method is 93.56%.
+</p>
+
+<h3>Case Studies</h3>
+
+<p>
+The EDEE framework was applied to real-time Weibo data, and two cases were selected to demonstrate its
+effectiveness: the Xiangshui explosion and the COVID-19 public health event. In the Xiangshui explosion
+case, the framework detected the first related post at 14:50, and at about 14:54, only six minutes after the
+explosion, a post containing the words “earthquake” and “explosion” was identified. The explosion was
+detected for the first time, and later posts related to the event increased. In the COVID-19 case, the
+framework first detected an event related to unexplained pneumonia in Wuhan on the evening of 30 December.
+After 19 January, related posts were identified in other provinces and cities outside Hubei. The time when
+the first related post was detected was essentially consistent with the time when the first confirmed case was
+reported. There is also a correlation between the number of posts and the number of confirmed cases,
+especially in cities within Hubei, while the correlation is weaker in provinces outside Hubei.
+</p>
+
+<h3>Evaluation Metrics</h3>
+
+<p>
+The report also reviews evaluation metrics used in text-clustering applications. Internal evaluation metrics
+include distance and similarity measures, such as cosine and Euclidean measures. External evaluation metrics
+include accuracy, purity, entropy, precision, recall, and F-measure. These metrics are used to evaluate the
+quality of clustering results against class labels in the dataset.
+</p>
+
+<h3>NLP Background</h3>
+
+<p>
+The report also provides a general overview of natural language processing. NLP is an important subfield of
+computer science and artificial intelligence that focuses on the interaction between computers and human
+natural language. The history of NLP goes back to the 1950s, including Alan Turing’s famous paper on the
+Turing test. Early attempts at machine translation were unsuccessful, and it became clear that language
+complexity was much greater than initially assumed. Noam Chomsky’s 1957 book <em>Syntactic Structures</em>
+had a major influence on the field. The report discusses limitations of NLP, including the need for semantic
+understanding, the imprecision of grammatical rules, and the fact that full NLP is often considered an
+AI-complete problem. It also discusses statistical NLP, which uses probabilistic and statistical methods,
+often based on text samples and Markov models.
 </p>
 
 <h2>Keywords</h2>
@@ -102,8 +190,13 @@ The complete thesis is uploaded as a PDF file and is written in Persian. Use the
 </a>
 
 <p class="small">
-  If the button does not work, the direct file path is:
-  <code>https://YOUR-USERNAME.github.io/files/thesis-clustering-nlp.pdf</code>
+  Direct file path:
+  <code>https://parsakhattat.github.io/files/thesis-clustering-nlp.pdf</code>
+</p>
+
+<p class="small">
+  Main page:
+  <code>https://parsakhattat.github.io/</code>
 </p>
 
 </body>
