@@ -13,9 +13,11 @@
       line-height: 1.75;
       color: #222;
     }
-    h1 { font-size: 28px; margin-bottom: 10px; }
+    h1 { font-size: 28px; margin-bottom: 4px; }
     h2 { font-size: 20px; margin-top: 32px; }
     h3 { font-size: 17px; margin-top: 24px; }
+    .subtitle { color: #555; margin-top: 0; margin-bottom: 4px; font-size: 17px; }
+    .subtitle-fa { color: #555; margin-top: 0; margin-bottom: 20px; }
     .meta { color: #444; margin: 4px 0; }
     .notice {
       border-left: 5px solid #0366d6;
@@ -33,7 +35,7 @@
     }
     a.button {
       display: inline-block;
-      margin-top: 12px;
+      margin: 12px 12px 0 0;
       padding: 12px 18px;
       background: #0366d6;
       color: white;
@@ -44,11 +46,16 @@
     a.button:hover { background: #0250a8; }
     .small { font-size: 14px; color: #555; }
     code { background: #f3f3f3; padding: 2px 6px; border-radius: 4px; }
+    ul.refs { padding-left: 20px; }
+    ul.refs li { margin-bottom: 10px; }
+    ul li, ol li { margin-bottom: 8px; }
   </style>
 </head>
 <body>
 
 <h1>Clustering and Natural Language Processing</h1>
+<p class="subtitle">Early Detection of Emergency Events from Social Media: A Study of Text Clustering and NLP</p>
+<p class="subtitle-fa">Bachelor Thesis Report — Persian title: خوشه‌بندی و پردازش زبان طبیعی</p>
 
 <div class="box">
   <p class="meta"><strong>Author:</strong> Parsa Khattat Khiabani</p>
@@ -60,11 +67,51 @@
 </div>
 
 <div class="notice">
-  <strong>Important note:</strong>
-  The full thesis document has been uploaded to this website. The full document is written in
-  <strong>Persian</strong>. This page provides an <strong>English summary</strong> for reviewers
-  who do not read Persian. The full Persian PDF is available through the link below.
+  <strong>Note:</strong> The full thesis is uploaded here and is written in Persian; this page is the English summary.
+  A link to the Persian PDF is at the bottom of the page.
 </div>
+
+<h2>Problem, Objective, and Approach</h2>
+
+<p>
+This thesis addresses a concrete problem in applied natural language processing: how to detect emergency
+events early from large volumes of noisy social-media text. It presents a systematic, end-to-end analysis of
+the <strong>EDEE</strong> framework (Early Detection of Emergency Events), a recent pipeline introduced by
+Huang et al. (2022) in <em>Natural Hazards</em>. The analysis covers the framework's architecture, its
+three-stage pipeline, its experimental evaluation, and its real-world case studies. It is complemented by a
+treatment of text-clustering evaluation metrics and a structured overview of NLP foundations. The objective
+is to give a clear and complete account of how a modern NLP pipeline achieves early emergency detection, and
+to understand which design decisions make it effective.
+</p>
+
+<h3>Contributions</h3>
+<ul>
+  <li>Broke down the EDEE pipeline stage by stage (text classification, 3W entity extraction, and dynamic
+      event clustering) and explained the formulas behind event-type scoring and post similarity.</li>
+  <li>Explained the BERT-Att-BiLSTM classifier: how bidirectional Transformer representations and an
+      attention-based BiLSTM work together to separate emergency-related posts from noisy data.</li>
+  <li>Analyzed the experimental evaluation: the 890,938-post Weibo dataset, the comparison baselines
+      (Word2Vec-Att-BiLSTM and BERT), per-event-type performance, and the two case studies
+      (Xiangshui explosion and COVID-19).</li>
+  <li>Organized the evaluation methodology for text clustering, distinguishing internal metrics
+      (distance and similarity) from external metrics (accuracy, purity, entropy, precision, recall,
+      F-measure) with their definitions.</li>
+  <li>Summarized the foundations of NLP: its historical development, fundamental obstacles, and the
+      statistical approach.</li>
+</ul>
+
+<h3>Approach</h3>
+<p>The thesis is a literature-based study carried out in four steps:</p>
+<ol>
+  <li><strong>Framework analysis:</strong> close reading of the primary EDEE paper and a stage-by-stage
+      reconstruction of its pipeline, algorithms, and equations.</li>
+  <li><strong>Evaluation review:</strong> study of the reported dataset, baselines, metrics, and
+      per-category results.</li>
+  <li><strong>Case-study analysis:</strong> examination of the Xiangshui explosion and COVID-19 cases to see
+      how the pipeline behaves on real events.</li>
+  <li><strong>Background study:</strong> review of clustering evaluation metrics and NLP foundations, placed in
+      the context of the EDEE use case.</li>
+</ol>
 
 <h2>English Summary</h2>
 
@@ -77,17 +124,17 @@ technologies, social media data can be interpreted and used for emergency manage
 </p>
 
 <p>
-This report proposes an integrated approach for the early detection of four types of emergency events:
-natural disasters, human-caused incidents, public health events, and social security events. The proposed
-framework, called <strong>EDEE</strong>, consists of three main phases: text classification, 3W entity
-extraction, and event clustering.
+The framework studied in this thesis, <strong>EDEE</strong>, is an integrated approach for the early detection
+of four types of emergency events: natural disasters, human-caused incidents, public health events, and social
+security events. It consists of three main phases: text classification, 3W entity extraction, and event
+clustering.
 </p>
 
 <h3>1. Text Classification</h3>
 
 <p>
 In the first phase, microblog posts are collected from the Sina platform using initial seed words, and then
-preprocessed. The system considers 30 types of emergency events, including 9 types of natural disasters,
+preprocessed. The framework considers 30 types of emergency events, including 9 types of natural disasters,
 13 types of human-caused incidents, 6 types of public health events, and 2 types of social security events.
 Initial seed words and their weights are selected based on word-frequency statistics. A
 <strong>BERT-Att-BiLSTM</strong> model is then used to identify emergency-related posts from large volumes of
@@ -99,7 +146,7 @@ layer outputs a binary label indicating whether a post is related to an emergenc
 <h3>2. 3W Entity Extraction</h3>
 
 <p>
-In the second phase, the system extracts the <strong>3W features</strong> of an emergency event:
+In the second phase, the <strong>3W features</strong> of an emergency event are extracted:
 <strong>what, where, and when</strong>. The event type is detected using a weighted scoring method based on
 the initial seed words, with a threshold of 0.3. Location information is obtained either from geographic
 tags in the post or by analyzing the post content using the FoolNLTK package and expanding the extracted
@@ -115,45 +162,52 @@ In the third phase, posts are clustered into different events. If all three 3W e
 similarity-based dynamic event-clustering algorithm is used. The similarity between two posts is defined
 based on event type, location, and time. If the location entity is missing, the post is removed. If the time
 entity is missing, the post is passed to a supervised logistic regression model to determine whether it
-describes a specific event. The combination of unsupervised similarity-based clustering and supervised
-logistic regression improves the accuracy of event clustering.
+describes a specific event. Combining unsupervised similarity-based clustering with supervised logistic
+regression improves the accuracy of event clustering.
 </p>
 
-<h3>Experimental Results</h3>
+<h2>Key Findings</h2>
 
 <p>
-The experiments were conducted on Weibo data. A total of 890,938 posts were collected using the initial
-seed words, including 70,927 emergency-related posts and 820,011 irrelevant posts. The emergency-related
-posts were annotated with their corresponding labels. The results show that BERT greatly improves the
-classification performance for almost all event types, and combining BERT with Att-BiLSTM improves the
-performance further. The event-type detection accuracy is 90.58%, which is better than the compared
-model-based methods. For location and time extraction, the accuracy of the FoolNLTK package is 94.7%,
-and the accuracy of the regular-expression-based time extraction is 96.9%. For event clustering, 20,000
-posts identified within a specific week were used for evaluation. Among them, 18,714 posts had all three
-entities, and 1,286 posts had a missing time entity. The accuracy of the similarity-based clustering
-algorithm is 94.15%. The logistic regression model achieved 84.91% test accuracy on the posts with missing
-time information. The overall accuracy of the event-clustering method is 93.56%.
+The findings below are the results reported in the EDEE study, which this thesis examines and interprets.
+The evaluation used Weibo data: 890,938 posts collected with the initial seed words, of which 70,927 were
+emergency-related and 820,011 were irrelevant.
 </p>
+
+<ul>
+  <li><strong>Classification:</strong> BERT's bidirectional encoding greatly improves classification
+      performance for almost all event types, and adding Att-BiLSTM improves recall further. In the overall
+      comparison, the F1 score rises from 0.77 (Word2Vec-Att-BiLSTM) to 0.86 (BERT) and 0.89
+      (BERT-Att-BiLSTM). The exceptions are categories with few posts (for example tornadoes and crowd
+      stampedes), where limited data likely prevents the gain from appearing.</li>
+  <li><strong>Entity extraction:</strong> the weighted seed-word method, with its threshold of 0.3, detects
+      event types with 90.58% accuracy, better than the compared model-based methods. FoolNLTK reaches 94.7%
+      for location extraction, and regular-expression matching reaches 96.9% for time extraction.</li>
+  <li><strong>Clustering:</strong> on 20,000 posts from one week, 18,714 had all three 3W entities and
+      1,286 had a missing time entity. Similarity-based clustering reached 94.15%, the logistic regression
+      model reached 84.91% on posts with missing time, and the overall event-clustering accuracy is 93.56%.
+      The hybrid of unsupervised and supervised methods is what makes this result possible.</li>
+</ul>
 
 <h3>Case Studies</h3>
 
 <p>
-The EDEE framework was applied to real-time Weibo data, and two cases were selected to demonstrate its
-effectiveness: the Xiangshui explosion and the COVID-19 public health event. In the Xiangshui explosion
-case, the framework detected the first related post at 14:50, and at about 14:54, only six minutes after the
-explosion, a post containing the words “earthquake” and “explosion” was identified. The explosion was
-detected for the first time, and later posts related to the event increased. In the COVID-19 case, the
-framework first detected an event related to unexplained pneumonia in Wuhan on the evening of 30 December.
-After 19 January, related posts were identified in other provinces and cities outside Hubei. The time when
-the first related post was detected was essentially consistent with the time when the first confirmed case was
-reported. There is also a correlation between the number of posts and the number of confirmed cases,
-especially in cities within Hubei, while the correlation is weaker in provinces outside Hubei.
+The framework was applied to real-time Weibo data, and two cases demonstrate its effectiveness: the
+Xiangshui explosion and the COVID-19 public health event. In the Xiangshui explosion case, the first related
+post was detected at 14:50, and at about 14:54, only six minutes after the explosion, a post containing the
+words “earthquake” and “explosion” was identified. The explosion was detected for the first time, and later
+posts related to the event increased. In the COVID-19 case, an event related to unexplained pneumonia in
+Wuhan was first detected on the evening of 30 December. After 19 January, related posts were identified in
+other provinces and cities outside Hubei. The time when the first related post was detected was essentially
+consistent with the time when the first confirmed case was reported. There is also a correlation between the
+number of posts and the number of confirmed cases, especially in cities within Hubei, while the correlation
+is weaker in provinces outside Hubei.
 </p>
 
 <h3>Evaluation Metrics</h3>
 
 <p>
-The report also reviews evaluation metrics used in text-clustering applications. Internal evaluation metrics
+The thesis also reviews evaluation metrics used in text-clustering applications. Internal evaluation metrics
 include distance and similarity measures, such as cosine and Euclidean measures. External evaluation metrics
 include accuracy, purity, entropy, precision, recall, and F-measure. These metrics are used to evaluate the
 quality of clustering results against class labels in the dataset.
@@ -162,22 +216,61 @@ quality of clustering results against class labels in the dataset.
 <h3>NLP Background</h3>
 
 <p>
-The report also provides a general overview of natural language processing. NLP is an important subfield of
+The final chapter provides a general overview of natural language processing. NLP is an important subfield of
 computer science and artificial intelligence that focuses on the interaction between computers and human
 natural language. The history of NLP goes back to the 1950s, including Alan Turing’s famous paper on the
 Turing test. Early attempts at machine translation were unsuccessful, and it became clear that language
 complexity was much greater than initially assumed. Noam Chomsky’s 1957 book <em>Syntactic Structures</em>
-had a major influence on the field. The report discusses limitations of NLP, including the need for semantic
+had a major influence on the field. The chapter discusses limitations of NLP, including the need for semantic
 understanding, the imprecision of grammatical rules, and the fact that full NLP is often considered an
 AI-complete problem. It also discusses statistical NLP, which uses probabilistic and statistical methods,
 often based on text samples and Markov models.
 </p>
+
+<h2>Conclusion</h2>
+
+<p>
+The thesis concludes that the EDEE framework is an effective approach to early emergency-event detection from
+social media. Its main strengths are the combination of a strong contextual classifier (BERT with
+attention-based BiLSTM) with a lightweight, similarity-based clustering layer, and its reliance on explicit
+3W structure (what, where, when) to organize posts into events. The case studies support its practical value
+for fast and transparent emergency reporting.
+</p>
+
+<h2>Limitations and Future Work</h2>
+
+<ul>
+  <li><strong>Chain events:</strong> emergencies that occur in the same place within a short time and are
+      causally linked (for example rainstorm, landslide, fire, and explosion) should be identified and analyzed
+      as a single topic.</li>
+  <li><strong>Severity information:</strong> additional textual details such as earthquake magnitude,
+      explosive materials, and casualties should be extracted to judge and communicate how severe an event is.</li>
+  <li><strong>Data coverage:</strong> more social-media sources can be added to the framework.</li>
+  <li><strong>Language and data scope:</strong> the framework was evaluated on Chinese-language Weibo data, and
+      categories with few posts showed weaker gains, so testing on other languages and larger datasets is a
+      natural next step.</li>
+</ul>
 
 <h2>Keywords</h2>
 
 <p>
 Emergency event; early detection; social media; text clustering; NLP; BiLSTM; BERT.
 </p>
+
+<h2>Main References</h2>
+
+<ul class="refs">
+  <li>
+    Huang, L., Shi, P., Zhu, H., Chen, T. (2022). Early detection of emergency events from social media:
+    a new text clustering approach. <em>Natural Hazards</em>, 111, 851–875.
+    DOI: <a href="https://doi.org/10.1007/s11069-021-05081-1">10.1007/s11069-021-05081-1</a>
+  </li>
+  <li>
+    Abualigah, L., Gandomi, A. H., Elaziz, M. A., Al Hamad, H., Omari, M., Alshinwan, M. (2021).
+    Advances in Meta-Heuristic Optimization Algorithms in Big Data Text Clustering.
+    <em>Electronics</em>.
+  </li>
+</ul>
 
 <h2>Full Persian Thesis</h2>
 
@@ -197,6 +290,11 @@ The complete thesis is uploaded as a PDF file and is written in Persian. Use the
 <p class="small">
   Main page:
   <code>https://parsakhattat.github.io/</code>
+</p>
+
+<p class="small">
+  The English summary was translated from the Persian original with the assistance of an AI tool and
+  reviewed by the author.
 </p>
 
 </body>
